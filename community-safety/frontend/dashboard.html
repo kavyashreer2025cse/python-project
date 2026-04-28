@@ -6,13 +6,27 @@
 </head>
 <body>
 
-<h2>Reports</h2>
+<h2>Community Reports</h2>
+
+<div style="text-align:center;">
+<a href="report.html"><button>Create Report</button></a>
+</div>
+
 <div id="reports"></div>
 
-<a href="report.html"><button>Create Report</button></a>
-
+<script src="https://cdn.socket.io/4.5.4/socket.io.min.js"></script>
 <script src="script.js"></script>
-<script>loadReports()</script>
+
+<script>
+loadReports();
+
+const socket = io("http://localhost:5000");
+
+socket.on("new-report", () => {
+    alert("🚨 New Report Added");
+    loadReports();
+});
+</script>
 
 </body>
 </html>

@@ -5,7 +5,9 @@ const ReportSchema = new mongoose.Schema({
     description: String,
     location: String,
     severity: String,
-    upvotes: { type: Number, default: 0 }
-});
+    image: String,
+    upvotes: { type: Number, default: 0 },
+    status: { type: String, default: "pending" }
+}, { timestamps: true });
 
 module.exports = mongoose.model("Report", ReportSchema);
